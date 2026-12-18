@@ -44,3 +44,50 @@ Initial development and mathematical modelling.
 ## Developer
 
 Manasvi Mandaliya
+
+
+## Baseline Neural Network Development
+
+A PyTorch-based neural network was developed to predict turbine blade temperature using spatial coordinates and time.
+
+### Model Architecture
+- Input features: X, Y, Z and Time
+- Three hidden layers
+- 32 neurons per hidden layer
+- Tanh activation function
+- One output neuron for temperature prediction
+
+### Model Training
+- Framework: PyTorch
+- Optimizer: Adam
+- Loss function: Mean Squared Error
+- Training epochs: 500
+- Batch size: 128
+- Learning rate: 0.001
+
+### Model Evaluation
+The trained model was evaluated using:
+- Mean Squared Error (MSE)
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R-squared (R2)
+
+### Visualizations
+1. Actual vs Predicted Temperature
+2. Neural Network Training Loss Curve
+
+### Generated Outputs
+- temperature_model.pth
+- evaluation_results.csv
+- prediction_results.csv
+- training_loss.csv
+- actual_vs_predicted.png
+- training_loss.png
+
+### Current Development Status
+
+Baseline neural network training, evaluation and
+visualization completed.
+
+Physics-informed loss implementation is the next
+development stage.
