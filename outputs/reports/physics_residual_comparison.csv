@@ -1,0 +1,3 @@
+Model,Physics MSE,Mean Absolute Residual,Maximum Absolute Residual
+Baseline Neural Network,0.0012224439997226,0.0274660661816597,0.12472500652074814
+Physics-Informed Neural Network,0.0008174587273970246,0.0221210028976202,0.11776991933584213

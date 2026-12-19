@@ -31,7 +31,6 @@ temperature predictions.
 - PyTorch
 - NumPy
 - Pandas
-- DeepXDE
 - Matplotlib
 - React
 - Three.js
@@ -39,7 +38,8 @@ temperature predictions.
 
 ## Project Status
 
-Initial development and mathematical modelling.
+Baseline neural network development and initial Physics-Informed Neural Network (PINN) implementation completed. 
+Further physics integration and digital twin development are in progress.
 
 ## Developer
 
@@ -86,8 +86,87 @@ The trained model was evaluated using:
 
 ### Current Development Status
 
-Baseline neural network training, evaluation and
-visualization completed.
+Baseline neural network training, evaluation and visualization completed.
 
-Physics-informed loss implementation is the next
-development stage.
+Initial Physics-Informed Neural Network implementation, training, evaluation and visualization completed.
+
+
+## Physics-Informed Neural Network (PINN) Development
+
+### Physics Implementation
+
+The baseline neural network was extended by incorporating the 3D transient heat equation into the training process.
+
+The governing heat equation is:
+
+∂T/∂t = α (∂²T/∂x² + ∂²T/∂y² + ∂²T/∂z²)
+
+Where:
+- T = Temperature
+- x, y, z = Spatial coordinates
+- t = Time
+- α = Thermal diffusivity (0.001)
+
+### Physics-Informed Components
+
+The following components were implemented using PyTorch:
+
+1. Heat equation residual calculation.
+2. Automatic differentiation.
+3. First-order and second-order derivative calculation.
+4. Physics loss calculation.
+5. Random collocation point generation.
+6. Integration of physics loss into neural network training.
+
+### PINN Training
+
+The combined loss function is:
+
+L_total = L_data + λ L_physics
+
+- Data Loss: Measures the difference between actual and predicted temperatures.
+- Physics Loss: Measures violations of the heat equation.
+- Physics loss weight (λ): 0.1.
+- Optimizer: Adam.
+- Training epochs: 100.
+- Starting model: Previously trained baseline neural network.
+
+### PINN Evaluation
+
+The trained PINN was evaluated using the test dataset with:
+
+- Mean Squared Error (MSE)
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R-squared (R2)
+
+### PINN Visualizations
+
+1. PINN Actual vs Predicted Temperature.
+2. PINN Training Loss Curve showing data loss, physics loss and total loss.
+
+### Baseline vs PINN Comparison
+
+Both models were compared using prediction performance and physics residual measurements.
+
+The physics residual MSE decreased from 0.001222 for the baseline neural network to 0.000817 for the PINN, representing approximately 33.2% reduction.
+
+The PINN achieved lower MAE, while the baseline achieved lower MSE and RMSE and slightly higher R-squared.
+
+### Generated Outputs
+
+- pinn_temperature_model.pth
+- pinn_training_loss.csv
+- pinn_prediction_results.csv
+- pinn_evaluation_results.csv
+- pinn_actual_vs_predicted.png
+- pinn_training_loss.png
+- physics_residual_comparison.csv
+- model_performance_comparison.csv
+
+### Current Development Status
+
+Initial Physics-Informed Neural Network implementation, training, evaluation and visualization completed.
+
+Explicit initial-condition and boundary-condition loss terms are not yet implemented.
+
