@@ -164,9 +164,28 @@ The PINN achieved lower MAE, while the baseline achieved lower MSE and RMSE and 
 - physics_residual_comparison.csv
 - model_performance_comparison.csv
 
+
+### 3D Frontend Development
+
+- Created a React frontend using Vite.
+- Integrated Three.js for 3D visualisation.
+- Developed a basic procedural 3D turbine blade mesh.
+- Added metallic materials, lighting and a 3D reference grid.
+- Implemented interactive rotation and zoom using OrbitControls.
+- Created an engineering-style interface for AeroTwin.
+
+**Current Frontend Status:** Basic interactive 3D turbine blade visualisation is working. Integration with PINN temperature predictions is pending.
+
+
+
 ### Current Development Status
 
-Initial Physics-Informed Neural Network implementation, training, evaluation and visualization completed.
+Baseline neural network development, initial Physics-Informed Neural Network implementation, training, evaluation and visualisation completed.
+Basic React and Three.js frontend with interactive 3D turbine blade visualisation completed.
 
+Integration of PINN temperature predictions with the 3D turbine blade is in progress. 
 Explicit initial-condition and boundary-condition loss terms are not yet implemented.
+
+
+
 
