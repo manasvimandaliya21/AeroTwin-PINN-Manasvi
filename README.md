@@ -176,15 +176,28 @@ The PINN achieved lower MAE, while the baseline achieved lower MSE and RMSE and 
 
 **Current Frontend Status:** Basic interactive 3D turbine blade visualisation is working. Integration with PINN temperature predictions is pending.
 
+### DeepXDE Integration
 
+- Installed DeepXDE 1.15.1 with the PyTorch backend.
+- Created a separate DeepXDE-based PINN implementation.
+- Defined the 3D spatial domain and time domain.
+- Implemented the 3D heat equation using DeepXDE.
+- Defined the initial temperature condition.
+- Trained the DeepXDE model for 2,000 iterations.
+- Generated 1,000 temperature predictions.
+- Saved the trained model and prediction results.
+
+**Current DeepXDE Status:** Initial-condition-based heat equation PINN prototype successfully trained. Explicit boundary-condition losses and comparison with the existing PyTorch PINN are pending.
 
 ### Current Development Status
 
-Baseline neural network development, initial Physics-Informed Neural Network implementation, training, evaluation and visualisation completed.
-Basic React and Three.js frontend with interactive 3D turbine blade visualisation completed.
 
-Integration of PINN temperature predictions with the 3D turbine blade is in progress. 
-Explicit initial-condition and boundary-condition loss terms are not yet implemented.
+Baseline neural network development, manual PyTorch PINN implementation, training, evaluation and visualisation completed. 
+Basic React and Three.js frontend with interactive 3D turbine blade visualisation completed. 
+Initial DeepXDE-based PINN implementation and training completed.
+
+Integration of PINN temperature predictions with the 3D turbine blade, further physics validation and temperature heatmap development are in progress. Explicit initial-condition and boundary-condition loss terms in the original PyTorch PINN are not yet fully implemented.
+
 
 
 
