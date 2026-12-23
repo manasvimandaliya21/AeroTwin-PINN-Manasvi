@@ -189,6 +189,18 @@ The PINN achieved lower MAE, while the baseline achieved lower MSE and RMSE and 
 
 **Current DeepXDE Status:** Initial-condition-based heat equation PINN prototype successfully trained. Explicit boundary-condition losses and comparison with the existing PyTorch PINN are pending.
 
+
+### PINN Physics Validation
+
+- Generated 2,000 new unseen collocation points.
+- Evaluated the baseline neural network and PINN on the new points.
+- Calculated Physics MSE, Mean Absolute Residual and Maximum Absolute Residual.
+- Observed approximately 34.1% lower Physics MSE for PINN compared with the baseline.
+- Saved the validation results in unseen_physics_validation.csv.
+
+**Validation Outcome:** The PINN demonstrated lower physics residuals than the baseline model on the unseen test points.
+
+
 ### Current Development Status
 
 
