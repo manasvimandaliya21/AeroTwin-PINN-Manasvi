@@ -201,6 +201,20 @@ The PINN achieved lower MAE, while the baseline achieved lower MSE and RMSE and 
 **Validation Outcome:** The PINN demonstrated lower physics residuals than the baseline model on the unseen test points.
 
 
+### 3D Temperature Heatmap Generation
+
+- Generated a 3D spatial grid containing 8,000 points.
+- Loaded the previously trained PyTorch PINN model.
+- Predicted temperatures at different spatial coordinates for a fixed time value.
+- Created a 3D temperature scatter heatmap using Matplotlib.
+- Used colour mapping to represent temperature variations across the 3D domain.
+- Saved the generated temperature data in temperature_heatmap_data.csv.
+- Saved the visualisation as temperature_heatmap_3d.png.
+
+**Outcome:** Successfully generated a 3D temperature distribution visualisation using PINN predictions. Mapping the temperature distribution onto the turbine blade surface is the next development step.
+
+
+
 ### Current Development Status
 
 
