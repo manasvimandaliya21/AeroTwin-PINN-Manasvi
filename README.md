@@ -214,6 +214,17 @@ The PINN achieved lower MAE, while the baseline achieved lower MSE and RMSE and 
 **Outcome:** Successfully generated a 3D temperature distribution visualisation using PINN predictions. Mapping the temperature distribution onto the turbine blade surface is the next development step.
 
 
+### 3D PINN Temperature Visualization
+
+- Integrated PINN-generated temperature prediction data with the React and Three.js frontend.
+- Created an interactive 3D turbine blade with temperature-based vertex colouring.
+- Added a temperature legend displaying five values from the predicted temperature range.
+- Connected the visualization to `temperature_heatmap_data.csv`.
+- Retained interactive rotation, zoom and pan controls.
+
+**Current Status:** The 3D temperature visualization is implemented as a prototype. CSV-to-blade spatial mapping validation is planned as the next development step.
+
+
 
 ### Current Development Status
 

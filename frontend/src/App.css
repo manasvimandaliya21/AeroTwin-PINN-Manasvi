@@ -92,3 +92,88 @@ main {
     height: 400px;
   }
 }
+
+/* Blade and temperature legend layout */
+.visualization-layout {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 25px;
+  align-items: center;
+}
+
+/* Temperature legend panel */
+.temperature-legend {
+  background: #192633;
+  border: 1px solid #344b5c;
+  border-radius: 12px;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.temperature-legend h3 {
+  margin: 0 0 10px;
+  color: #55c5ed;
+  font-size: 17px;
+}
+
+.legend-unit {
+  color: #a9bac8;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.legend-scale {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 15px;
+  height: 280px;
+  margin: 20px 0;
+}
+
+.legend-ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  color: #eaf2f8;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.color-gradient {
+  width: 32px;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(
+    to top,
+    #007cff 0%,
+    #bc7cbc 50%,
+    #ff7c00 100%
+  );
+}
+
+.legend-description {
+  color: #a9bac8;
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .visualization-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .temperature-legend {
+    width: auto;
+  }
+
+  .legend-scale {
+  height: 220px;
+  }
+
+  .color-gradient {
+  height: 100%;
+  }
+}

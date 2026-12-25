@@ -1,11 +1,16 @@
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import "./App.css";
 
 function App() {
   const mountRef = useRef(null);
+
+  const [temperatureRange, setTemperatureRange] = useState({
+    minimum: null,
+    maximum: null
+  });
 
   useEffect(() => {
     const container = mountRef.current;
@@ -67,7 +72,7 @@ function App() {
       }
     }
 
-    // Connect the vertices to form the blade surface
+    // Connect vertices to form the blade
     for (let i = 0; i < spanSegments; i++) {
       for (let j = 0; j < radialSegments; j++) {
         const a = i * (radialSegments + 1) + j;
@@ -89,10 +94,10 @@ function App() {
     geometry.computeVertexNormals();
 
     const material = new THREE.MeshStandardMaterial({
-      color: 0x9eb6c9,
-      metalness: 0.8,
-      roughness: 0.3,
-      side: THREE.DoubleSide
+      metalness: 0.4,
+      roughness: 0.5,
+      side: THREE.DoubleSide,
+      vertexColors: true
     });
 
     const blade = new THREE.Mesh(geometry, material);
@@ -100,6 +105,83 @@ function App() {
     blade.receiveShadow = true;
 
     scene.add(blade);
+
+    // Load PINN temperature predictions
+    fetch("/temperature_heatmap_data.csv")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Could not load temperature CSV");
+        }
+        return response.text();
+      })
+      .then((csv) => {
+        const rows = csv.trim().split("\n").slice(1);
+
+        const temperatures = rows.map((row) =>
+          Number(row.split(",")[4])
+        ).filter(Number.isFinite);
+
+        if (temperatures.length === 0) {
+          throw new Error("No valid temperature values found");
+        }
+
+        const minimum = Math.min(...temperatures);
+        const maximum = Math.max(...temperatures);
+
+        // Update temperature legend values
+        setTemperatureRange({
+          minimum: minimum.toFixed(2),
+          maximum: maximum.toFixed(2)
+        });
+
+        const positions = geometry.attributes.position;
+        const colors = [];
+
+        // Apply PINN temperature colours to blade vertices
+        for (let i = 0; i < positions.count; i++) {
+          const x = positions.getX(i);
+          const y = positions.getY(i);
+          const z = positions.getZ(i);
+
+          const ix = Math.max(
+            0,
+            Math.min(19, Math.round(((x + 0.45) / 1.1) * 19))
+          );
+
+          const iy = Math.max(
+            0,
+            Math.min(19, Math.round(((y + 1.7) / 3.4) * 19))
+          );
+
+          const iz = Math.max(
+            0,
+            Math.min(19, Math.round(((z + 0.13) / 0.26) * 19))
+          );
+
+          const index = ix * 400 + iy * 20 + iz;
+          const temperature = temperatures[index] ?? minimum;
+
+          const value =
+            (temperature - minimum) / (maximum - minimum || 1);
+
+          const color = new THREE.Color();
+          color.setRGB(value, 0.2, 1 - value);
+
+          colors.push(color.r, color.g, color.b);
+        }
+
+        geometry.setAttribute(
+          "color",
+          new THREE.Float32BufferAttribute(colors, 3)
+        );
+
+        geometry.attributes.color.needsUpdate = true;
+
+        console.log("PINN temperature colours applied!");
+      })
+      .catch((error) => {
+        console.error("Temperature data loading failed:", error);
+      });
 
     // Blade base
     const baseGeometry = new THREE.CylinderGeometry(
@@ -199,7 +281,41 @@ function App() {
           <p>Interactive 3D engineering model</p>
         </div>
 
-        <div className="model-container" ref={mountRef}></div>
+        <div className="visualization-layout">
+          <div className="model-container" ref={mountRef}></div>
+
+          <div className="temperature-legend">
+            <h3>PINN Temperature Distribution</h3>
+
+            <p className="legend-unit">Predicted Temperature</p>
+
+            <div className="legend-scale">
+              <div className="legend-ticks">
+                {Array.from({ length: 5 }, (_, i) => {
+                  const min = Number(temperatureRange.minimum);
+                  const max = Number(temperatureRange.maximum);
+                  const value = max - ((max - min) * i) / 4;
+
+                  return (
+                    <span key={i}>
+                      {Number.isFinite(value)
+                        ? value.toFixed(2)
+                        : "--"}
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="color-gradient"></div>
+            </div>
+
+            <p className="legend-description">
+              Blue = Lower Temperature
+              <br />
+              Red = Higher Temperature
+            </p>
+          </div>
+        </div>
 
         <p className="instruction">
           Drag to rotate • Scroll to zoom • Right-click to pan
