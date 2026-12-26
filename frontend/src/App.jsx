@@ -137,29 +137,37 @@ function App() {
         const positions = geometry.attributes.position;
         const colors = [];
 
-        // Apply PINN temperature colours to blade vertices
+        // Get actual blade coordinate boundaries
+        geometry.computeBoundingBox();
+        const bounds = geometry.boundingBox;
+
+        const minX = bounds.min.x;
+        const maxX = bounds.max.x;
+        const minY = bounds.min.y;
+        const maxY = bounds.max.y;
+        const minZ = bounds.min.z;
+        const maxZ = bounds.max.z;
+
+        // Map each blade vertex to the normalized CSV grid
         for (let i = 0; i < positions.count; i++) {
           const x = positions.getX(i);
           const y = positions.getY(i);
           const z = positions.getZ(i);
 
-          const ix = Math.max(
-            0,
-            Math.min(19, Math.round(((x + 0.45) / 1.1) * 19))
-          );
+          const ix = Math.max(0, Math.min(19,
+            Math.round(((x - minX) / (maxX - minX)) * 19)
+          ));
 
-          const iy = Math.max(
-            0,
-            Math.min(19, Math.round(((y + 1.7) / 3.4) * 19))
-          );
+          const iy = Math.max(0, Math.min(19,
+            Math.round(((y - minY) / (maxY - minY)) * 19)
+          ));
 
-          const iz = Math.max(
-            0,
-            Math.min(19, Math.round(((z + 0.13) / 0.26) * 19))
-          );
+          const iz = Math.max(0, Math.min(19,
+            Math.round(((z - minZ) / (maxZ - minZ)) * 19)
+          ));
 
-          const index = ix * 400 + iy * 20 + iz;
-          const temperature = temperatures[index] ?? minimum;
+          const index = iy * 400 + ix * 20 + iz;
+          const temperature = temperatures[index];
 
           const value =
             (temperature - minimum) / (maximum - minimum || 1);
@@ -173,9 +181,10 @@ function App() {
         geometry.setAttribute(
           "color",
           new THREE.Float32BufferAttribute(colors, 3)
-        );
+        );   
 
         geometry.attributes.color.needsUpdate = true;
+        
 
         console.log("PINN temperature colours applied!");
       })

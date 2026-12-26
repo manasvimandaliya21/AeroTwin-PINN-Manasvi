@@ -1,105 +1,82 @@
 # AeroTwin-PINN-Manasvi
 Physics-Informed Neural Network for turbine blade temperature prediction.
 
-# AeroTwin – Physics-Informed Neural Networks
+**Individual Internship Project | Infotact Solutions**
+
+AeroTwin is a Scientific Machine Learning project that uses Physics-Informed Neural Networks (PINNs) to predict temperature distribution using spatial coordinates and time, with an interactive 3D turbine blade visualization.
 
 ## Project Overview
 
-AeroTwin is a Scientific Machine Learning project that
-uses Physics-Informed Neural Networks (PINNs) to predict
-temperature distribution in an aerospace turbine blade.
+Traditional deep learning models rely heavily on training data. AeroTwin explores combining data-driven neural network predictions with physical equations to improve physics consistency in temperature prediction.
 
-## Problem Statement
-
-Traditional deep learning models depend heavily on
-large datasets. AeroTwin aims to combine available
-temperature data with physical equations to improve
-temperature predictions.
-
-## Objectives
+## Project Objectives
 
 1. Develop a temperature prediction neural network.
 2. Implement the heat equation.
 3. Build a physics-based loss function.
-4. Train a Physics-Informed Neural Network.
-5. Generate temperature distribution visualisations.
-6. Develop a digital twin dashboard.
+4. Train and evaluate a Physics-Informed Neural Network.
+5. Validate model physics residuals on unseen points.
+6. Generate 3D temperature distribution data.
+7. Develop an interactive 3D visualization dashboard.
 
-## Technologies
+## Technologies Used
 
 - Python
 - PyTorch
+- DeepXDE
 - NumPy
 - Pandas
 - Matplotlib
 - React
+- JavaScript
 - Three.js
-- Plotly
+- CSS
 
-## Project Status
+---
 
-Baseline neural network development and initial Physics-Informed Neural Network (PINN) implementation completed. 
-Further physics integration and digital twin development are in progress.
+# Week 1 – Dataset Preparation and PINN Development
 
-## Developer
+## 1. Dataset Generation and Preprocessing
 
-Manasvi Mandaliya
+- Generated a synthetic temperature dataset containing 2,500 records.
+- Used X, Y, Z and time as input features.
+- Used temperature as the prediction target.
+- Prepared 2,000 training records and 500 testing records.
+- Applied the required preprocessing and scaling.
 
+## 2. Baseline Neural Network
 
-## Baseline Neural Network Development
+Developed a PyTorch-based neural network for temperature prediction.
 
-A PyTorch-based neural network was developed to predict turbine blade temperature using spatial coordinates and time.
+**Model Architecture**
+- Four input features: X, Y, Z and Time.
+- Three hidden layers.
+- 32 neurons per hidden layer.
+- Tanh activation function.
+- One output neuron for temperature prediction.
 
-### Model Architecture
-- Input features: X, Y, Z and Time
-- Three hidden layers
-- 32 neurons per hidden layer
-- Tanh activation function
-- One output neuron for temperature prediction
+**Training Configuration**
+- Optimizer: Adam ((Adaptive Moment Estimation))
+- Loss function: Mean Squared Error(MSE)
+- Training epochs: 500.
+- Batch size: 128.
+- Learning rate: 0.001.
 
-### Model Training
-- Framework: PyTorch
-- Optimizer: Adam
-- Loss function: Mean Squared Error
-- Training epochs: 500
-- Batch size: 128
-- Learning rate: 0.001
+## 3. Physics-Informed Neural Network
 
-### Model Evaluation
-The trained model was evaluated using:
-- Mean Squared Error (MSE)
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R-squared (R2)
+Extended the baseline neural network by incorporating the 3D transient heat equation:
 
-### Visualizations
-1. Actual vs Predicted Temperature
-2. Neural Network Training Loss Curve
-
-### Generated Outputs
-- temperature_model.pth
-- evaluation_results.csv
-- prediction_results.csv
-- training_loss.csv
-- actual_vs_predicted.png
-- training_loss.png
-
-### Current Development Status
-
-Baseline neural network training, evaluation and visualization completed.
-
-Initial Physics-Informed Neural Network implementation, training, evaluation and visualization completed.
-
-
-## Physics-Informed Neural Network (PINN) Development
-
-### Physics Implementation
-
-The baseline neural network was extended by incorporating the 3D transient heat equation into the training process.
-
-The governing heat equation is:
-
-∂T/∂t = α (∂²T/∂x² + ∂²T/∂y² + ∂²T/∂z²)
+\[
+\frac{\partial T}{\partial t}
+=
+\alpha\left(
+\frac{\partial^2T}{\partial x^2}
++
+\frac{\partial^2T}{\partial y^2}
++
+\frac{\partial^2T}{\partial z^2}
+\right)
+\]
 
 Where:
 - T = Temperature
@@ -107,135 +84,180 @@ Where:
 - t = Time
 - α = Thermal diffusivity (0.001)
 
-### Physics-Informed Components
-
-The following components were implemented using PyTorch:
-
-1. Heat equation residual calculation.
-2. Automatic differentiation.
-3. First-order and second-order derivative calculation.
-4. Physics loss calculation.
-5. Random collocation point generation.
-6. Integration of physics loss into neural network training.
-
-### PINN Training
+**Implemented Components**
+- Heat equation residual calculation.
+- Automatic differentiation.
+- First-order and second-order derivatives.
+- Physics loss calculation.
+- Random collocation point generation.
+- Combined data and physics loss.
 
 The combined loss function is:
 
-L_total = L_data + λ L_physics
+\[
+L_{\text{total}}=L_{\text{data}}+\lambda L_{\text{physics}}
+\]
 
-- Data Loss: Measures the difference between actual and predicted temperatures.
-- Physics Loss: Measures violations of the heat equation.
-- Physics loss weight (λ): 0.1.
-- Optimizer: Adam.
-- Training epochs: 100.
-- Starting model: Previously trained baseline neural network.
+The physics loss weight used was 0.1.
 
-### PINN Evaluation
+## 4. Model Evaluation
 
-The trained PINN was evaluated using the test dataset with:
+Evaluated the baseline and PINN models using:
+- Mean Squared Error (MSE).
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- R-squared (R²).
+- Physics residual MSE.
 
-- Mean Squared Error (MSE)
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R-squared (R2)
+### Baseline vs PINN Physics Comparison
 
-### PINN Visualizations
+| Metric | Baseline | PINN |
+|---|---:|---:|
+| Physics Residual MSE | 0.001222 | 0.000817 |
 
-1. PINN Actual vs Predicted Temperature.
-2. PINN Training Loss Curve showing data loss, physics loss and total loss.
+The PINN achieved approximately **33.2% lower physics residual MSE** than the baseline.
 
-### Baseline vs PINN Comparison
+The PINN also achieved lower MAE, while the baseline performed better on MSE, RMSE and slightly on R².
 
-Both models were compared using prediction performance and physics residual measurements.
+## 5. Generated Outputs
 
-The physics residual MSE decreased from 0.001222 for the baseline neural network to 0.000817 for the PINN, representing approximately 33.2% reduction.
+- Trained model checkpoint.
+- Training loss records.
+- Prediction results.
+- Evaluation results.
+- Actual vs predicted temperature plot.
+- Training loss visualization.
+- Physics residual comparison.
+- Model performance comparison.
 
-The PINN achieved lower MAE, while the baseline achieved lower MSE and RMSE and slightly higher R-squared.
+**Week 1 Outcome:** Completed dataset preparation, preprocessing, baseline neural network development, physics-informed model implementation, training and initial evaluation.
 
-### Generated Outputs
+---
 
-- pinn_temperature_model.pth
-- pinn_training_loss.csv
-- pinn_prediction_results.csv
-- pinn_evaluation_results.csv
-- pinn_actual_vs_predicted.png
-- pinn_training_loss.png
-- physics_residual_comparison.csv
-- model_performance_comparison.csv
+# Week 2 – Validation and 3D Visualization
 
-
-### 3D Frontend Development
-
-- Created a React frontend using Vite.
-- Integrated Three.js for 3D visualisation.
-- Developed a basic procedural 3D turbine blade mesh.
-- Added metallic materials, lighting and a 3D reference grid.
-- Implemented interactive rotation and zoom using OrbitControls.
-- Created an engineering-style interface for AeroTwin.
-
-**Current Frontend Status:** Basic interactive 3D turbine blade visualisation is working. Integration with PINN temperature predictions is pending.
-
-### DeepXDE Integration
+## 1. DeepXDE Integration
 
 - Installed DeepXDE 1.15.1 with the PyTorch backend.
 - Created a separate DeepXDE-based PINN implementation.
-- Defined the 3D spatial domain and time domain.
-- Implemented the 3D heat equation using DeepXDE.
+- Defined the spatial and time domains.
+- Implemented the 3D heat equation.
 - Defined the initial temperature condition.
-- Trained the DeepXDE model for 2,000 iterations.
+- Trained the model for 2,000 iterations.
 - Generated 1,000 temperature predictions.
-- Saved the trained model and prediction results.
 
-**Current DeepXDE Status:** Initial-condition-based heat equation PINN prototype successfully trained. Explicit boundary-condition losses and comparison with the existing PyTorch PINN are pending.
+**Outcome:** Developed and trained an initial DeepXDE heat-equation PINN prototype.
 
-
-### PINN Physics Validation
+## 2. Unseen-Point Physics Validation
 
 - Generated 2,000 new unseen collocation points.
-- Evaluated the baseline neural network and PINN on the new points.
-- Calculated Physics MSE, Mean Absolute Residual and Maximum Absolute Residual.
-- Observed approximately 34.1% lower Physics MSE for PINN compared with the baseline.
-- Saved the validation results in unseen_physics_validation.csv.
+- Used random seed 123.
+- Evaluated baseline and PINN physics residuals.
+- Compared Physics MSE, Mean Absolute Residual and Maximum Absolute Residual.
 
-**Validation Outcome:** The PINN demonstrated lower physics residuals than the baseline model on the unseen test points.
+### Validation Results
 
+| Metric | Baseline | PINN |
+|---|---:|---:|
+| Physics Residual MSE | 0.001343 | 0.000885 |
+| Mean Absolute Residual | 0.028731 | 0.023158 |
+| Maximum Absolute Residual | 0.128433 | 0.117003 |
 
-### 3D Temperature Heatmap Generation
+The PINN achieved approximately **34.1% lower physics residual MSE** on the evaluated unseen points.
 
-- Generated a 3D spatial grid containing 8,000 points.
-- Loaded the previously trained PyTorch PINN model.
-- Predicted temperatures at different spatial coordinates for a fixed time value.
-- Created a 3D temperature scatter heatmap using Matplotlib.
-- Used colour mapping to represent temperature variations across the 3D domain.
-- Saved the generated temperature data in temperature_heatmap_data.csv.
-- Saved the visualisation as temperature_heatmap_3d.png.
+**Outcome:** The PINN demonstrated improved physics consistency on the sampled unseen points.
 
-**Outcome:** Successfully generated a 3D temperature distribution visualisation using PINN predictions. Mapping the temperature distribution onto the turbine blade surface is the next development step.
+## 3. 3D Temperature Heatmap Generation
 
+- Generated a 20 × 20 × 20 spatial grid containing 8,000 points.
+- Loaded the trained PyTorch PINN model.
+- Generated temperature predictions at fixed normalized time 0.5.
+- Exported coordinates and predictions to CSV.
+- Generated a 3D temperature heatmap using Matplotlib.
 
-### 3D PINN Temperature Visualization
+Generated files:
+- `temperature_heatmap_data.csv`
+- `temperature_heatmap_3d.png`
 
-- Integrated PINN-generated temperature prediction data with the React and Three.js frontend.
-- Created an interactive 3D turbine blade with temperature-based vertex colouring.
-- Added a temperature legend displaying five values from the predicted temperature range.
-- Connected the visualization to `temperature_heatmap_data.csv`.
-- Retained interactive rotation, zoom and pan controls.
+## 4. React and Three.js Integration
 
-**Current Status:** The 3D temperature visualization is implemented as a prototype. CSV-to-blade spatial mapping validation is planned as the next development step.
+- Created a React frontend using Vite.
+- Integrated Three.js for 3D visualization.
+- Developed a procedural 3D turbine blade.
+- Added metallic materials, lighting and a reference grid.
+- Integrated PINN-generated temperature prediction data.
+- Applied temperature-based vertex colouring.
+- Added a temperature legend displaying five values.
+- Implemented interactive rotation, zoom and pan controls.
 
+## 5. CSV and Mapping Validation
 
+The frontend CSV was checked for completeness.
 
-### Current Development Status
+| Validation Check | Result |
+|---|---:|
+| Total records | 8,000 |
+| Unique X coordinates | 20 |
+| Unique Y coordinates | 20 |
+| Unique Z coordinates | 20 |
+| Fixed time value | 0.5 |
+| Missing values | 0 |
+| Minimum temperature | 290.19388 |
+| Maximum temperature | 388.02118 |
 
+The frontend CSV index calculation was corrected to match NumPy's default meshgrid flattening order.
 
-Baseline neural network development, manual PyTorch PINN implementation, training, evaluation and visualisation completed. 
-Basic React and Three.js frontend with interactive 3D turbine blade visualisation completed. 
-Initial DeepXDE-based PINN implementation and training completed.
+The blade vertex mapping was updated to use the generated geometry's bounding box and normalized coordinates.
 
-Integration of PINN temperature predictions with the 3D turbine blade, further physics validation and temperature heatmap development are in progress. Explicit initial-condition and boundary-condition loss terms in the original PyTorch PINN are not yet fully implemented.
+## 6. Frontend Testing
 
+| Test | Result |
+|---|---|
+| 3D blade rendering | Passed |
+| Temperature-based colouring | Passed visually |
+| Five-value legend | Passed |
+| Mouse rotation | Passed |
+| Scroll zoom | Passed |
 
+**Week 2 Outcome:** Completed unseen-point physics evaluation, DeepXDE implementation exploration, heatmap generation, frontend integration, CSV completeness checks and interactive visualization testing.
 
+---
 
+# Project Limitations and Future Improvements
+
+- The turbine blade is procedurally generated and is not calibrated to real turbine geometry.
+- The normalized mapping is a visualization approach and does not establish physical temperature accuracy at real turbine locations.
+- Explicit initial and boundary condition loss terms have not yet been fully implemented in the original PyTorch PINN.
+- Further improvements can include physical geometry calibration, more rigorous spatial validation and additional physics-based constraints.
+- The 3D dashboard can be extended with additional analytical features.
+
+# Project Documentation
+
+Detailed internship progress reports:
+
+- [Week 1 Progress Report](reports/WEEK_1_PROGRESS.md)
+- [Week 2 Progress Report](reports/WEEK_2_PROGRESS.md)
+- [Week 2 Technical Validation Report](reports/WEEK_2_VALIDATION_REPORT.md)
+
+# Current Project Status
+
+**Week 1 and Week 2 development milestones completed.**
+
+The project currently includes:
+- Synthetic dataset and preprocessing pipeline.
+- Baseline PyTorch temperature prediction model.
+- Physics-Informed Neural Network.
+- DeepXDE PINN prototype.
+- Model evaluation and unseen-point physics validation.
+- 3D temperature heatmap generation.
+- Interactive React and Three.js turbine blade visualization.
+- CSV completeness and frontend functional testing.
+
+Further physical validation and model improvements are planned for subsequent development stages.
+
+## Developer
+
+**Manasvi Mandaliya**
+
+Individual Internship Project – Infotact Solutions
 
