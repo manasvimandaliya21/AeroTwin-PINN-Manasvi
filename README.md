@@ -255,6 +255,34 @@ The project currently includes:
 
 Further physical validation and model improvements are planned for subsequent development stages.
 
+
+## Week 3 – Inverse Problem Solving
+
+### Mock Sensor Data Generation
+
+As part of Week 3, a simulated sensor dataset was generated using the existing trained (PINN).
+
+Six virtual sensors were positioned at different spatial coordinates on the turbine blade.
+
+The dataset contains:
+- 6 virtual temperature sensors
+- 126 temperature observations
+- 21 observations per sensor
+- Simulation time ranging from 0 to 10 seconds
+- Simulated measurement noise added to observations
+
+The generated sensor readings were saved in:
+
+`data/processed/mock_sensor_data.csv`
+
+These observations will be used in the next stageto estimate unknown physical parameters, 
+including thermal diffusivity, through inverse problem solving.
+
+Note: The sensor observations are simulated using
+the existing PINN predictions and are not real
+hardware measurements.
+
+
 ## Developer
 
 **Manasvi Mandaliya**
