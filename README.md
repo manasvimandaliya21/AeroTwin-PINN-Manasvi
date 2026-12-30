@@ -282,6 +282,19 @@ Note: The sensor observations are simulated using
 the existing PINN predictions and are not real
 hardware measurements.
 
+### Inverse Problem Implementation
+
+The inverse problem module was introduced to allow the PINN to learn an unknown thermal property instead of relying only on a fixed value.
+
+The following development work was completed:
+- Updated the heat equation to accept a variable thermal diffusivity parameter.
+- Created a learnable thermal diffusivity parameter using PyTorch.
+- Integrated the learnable parameter with the physics-loss calculation.
+- Tested automatic gradient calculation to confirm that the thermal parameter can be updated during training.
+- Verified that the original PINN physics-loss calculation continues to work. The initial thermal diffusivity value is 0.001.
+
+**Note:** The inverse parameter implementation has been tested, but estimation using sensor observations 
+and parameter validation are planned for the nextdevelopment stages.
 
 ## Developer
 

@@ -8,7 +8,7 @@ ALPHA = 0.001
 TIME_SCALE = 10.0
 
 
-def calculate_physics_residual(model, coordinates):
+def calculate_physics_residual(model, coordinates, alpha=ALPHA):
 
     # Enable automatic differentiation
     coordinates = coordinates.clone().detach().requires_grad_(True)
@@ -55,6 +55,6 @@ def calculate_physics_residual(model, coordinates):
     # Calculate the 3D heat equation residual
     spatial_derivatives = d2T_dx2 + d2T_dy2 + d2T_dz2
 
-    residual = dT_dt - (ALPHA * TIME_SCALE * spatial_derivatives)
+    residual = dT_dt - (alpha * TIME_SCALE * spatial_derivatives)
 
     return residual
