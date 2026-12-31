@@ -296,6 +296,33 @@ The following development work was completed:
 **Note:** The inverse parameter implementation has been tested, but estimation using sensor observations 
 and parameter validation are planned for the nextdevelopment stages.
 
+### Inverse PINN Training Using Sensor Data
+
+The inverse PINN training process was implemented using the previously generated simulated sensor observations.
+
+The following work was completed:
+- Loaded 126 simulated temperature observations from six virtual sensors.
+- Loaded the previously trained PINN model.
+- Integrated the learnable thermal diffusivity parameter into the training process.
+- Trained the model for 100 epochs using data loss and physics loss.
+- Monitored the estimated thermal diffusivity during training.
+- Saved the trained inverse PINN model and training history.
+
+**Training results:**
+
+- Initial thermal diffusivity: `0.001`
+- Final estimated thermal diffusivity: `0.000996735`
+- Final data loss: `0.000020`
+- Final physics loss: `0.000459`
+
+**Generated files:**
+
+- `outputs/models/inverse_pinn_model.pth`
+- `outputs/reports/inverse_pinn_training_history.csv`
+
+**Note:** The sensor observations are simulated using the existing PINN model with added noise. 
+Therefore, the estimated diffusivity is a preliminary result from the inverse-training prototype and requires further validation.
+
 ## Developer
 
 **Manasvi Mandaliya**
