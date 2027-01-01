@@ -258,7 +258,7 @@ Further physical validation and model improvements are planned for subsequent de
 
 ## Week 3 – Inverse Problem Solving
 
-### Mock Sensor Data Generation
+## 1. Mock Sensor Data Generation
 
 As part of Week 3, a simulated sensor dataset was generated using the existing trained (PINN).
 
@@ -282,7 +282,7 @@ Note: The sensor observations are simulated using
 the existing PINN predictions and are not real
 hardware measurements.
 
-### Inverse Problem Implementation
+## 2. Inverse Problem Implementation
 
 The inverse problem module was introduced to allow the PINN to learn an unknown thermal property instead of relying only on a fixed value.
 
@@ -296,7 +296,7 @@ The following development work was completed:
 **Note:** The inverse parameter implementation has been tested, but estimation using sensor observations 
 and parameter validation are planned for the nextdevelopment stages.
 
-### Inverse PINN Training Using Sensor Data
+## 3. Inverse PINN Training Using Sensor Data
 
 The inverse PINN training process was implemented using the previously generated simulated sensor observations.
 
@@ -322,6 +322,44 @@ The following work was completed:
 
 **Note:** The sensor observations are simulated using the existing PINN model with added noise. 
 Therefore, the estimated diffusivity is a preliminary result from the inverse-training prototype and requires further validation.
+
+## 4. Inverse PINN Validation and Model Comparison
+
+The trained inverse PINN was evaluated using 500 test observations to compare its performance with the original PINN.
+
+The following validation activities were completed:
+- Loaded the original PINN and trained inverse PINN models.
+- Evaluated both models using the same test dataset.
+- Calculated MSE, MAE, RMSE and R².
+- Compared the physics residual MSE of both models.
+- Saved individual temperature predictions and model comparison results.
+
+**Validation Results:**
+
+| Metric | Original PINN | Inverse PINN |
+|--------|-------------- |--------------|
+| MSE    | 1.609852      | 1.897450     |
+| MAE    | 0.961634      | 1.026770     |
+| RMSE   | 1.268799      | 1.377479     |
+| R²     | 0.996707      | 0.996118     |
+| Physics Residual MSE | 0.000860 | 0.000905 |
+
+**Observation:**
+
+The original PINN achieved slightly better prediction accuracy and a lower physics residual than the inverse PINN.
+The estimated thermal diffusivity after training was approximately `0.000996735`.
+
+The inverse PINN training process was completed successfully, but its validation results did not show an improvement over the original model.
+
+**Generated validation files:**
+
+- `outputs/reports/inverse_pinn_validation_results.csv`
+- `outputs/reports/inverse_pinn_test_predictions.csv`
+
+**Conclusion:**
+
+The inverse PINN training and validation pipeline has been implemented. 
+Further improvements and independent parameter validation are required before considering the estimated thermal diffusivity physically reliable.
 
 ## Developer
 
